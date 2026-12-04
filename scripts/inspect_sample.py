@@ -6,6 +6,7 @@ from src.time_features import (
     calculate_rms_deviation,
     extract_time_features
 )
+from src.data_loader import load_waveform
 
 # 1. 프로젝트 및 데이터 경로 설정
 project_dir = Path(__file__).resolve().parents[1]
@@ -53,14 +54,7 @@ with open(normal_path, "r", encoding="utf-8-sig") as f:
         print(f"{i+1}: {line}")
 
 # 8. 원시 전류 데이터 읽기
-waveform = pd.read_csv(
-    normal_path,
-    encoding="utf-8-sig",
-    skiprows=9,
-    header=None,
-    usecols=[0, 1, 2, 3],
-    names=["Time", "R", "S", "T"]
-)
+waveform = load_waveform(normal_path)
 
 print("\n===== Waveform Data =====")
 print("Shape:", waveform.shape)
@@ -123,14 +117,7 @@ plt.tight_layout()
 # plt.show()
 
 # 11. Fault waveform parsing
-fault_waveform = pd.read_csv(
-    fault_path,
-    encoding="utf-8-sig",
-    skiprows=9,
-    header=None,
-    usecols=[0, 1, 2, 3],
-    names=["Time", "R", "S", "T"]
-)
+fault_waveform = load_waveform(fault_path)
 
 # 12. Normal vs Fault comparison
 fig, axes = plt.subplots(
