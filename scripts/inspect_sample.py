@@ -7,6 +7,11 @@ from src.time_features import (
     extract_time_features
 )
 from src.data_loader import load_waveform
+from src.frequency_features import (
+    calculate_fft,
+    calculate_psd,
+    extract_frequency_features
+)
 
 # 1. 프로젝트 및 데이터 경로 설정
 project_dir = Path(__file__).resolve().parents[1]
@@ -251,5 +256,112 @@ comparison = pd.DataFrame(
 print("\n===== Time Feature Comparison =====")
 print(comparison)
 print("Number of features:", len(normal_features))
+
+# 18. FFT comparison
+
+fig, axes = plt.subplots(
+    3, 1,
+    figsize=(12, 10),
+    sharex=True
+)
+
+print("\n===== FFT Comparison =====")
+
+for i, phase in enumerate(["R", "S", "T"]):
+
+    normal_freq, normal_amp = calculate_fft(
+        waveform[phase].to_numpy(), fs
+    )
+
+    fault_freq, fault_amp = calculate_fft(
+        fault_waveform[phase].to_numpy(), fs
+    )
+
+    axes[i].plot(
+        normal_freq, normal_amp,
+        label="Normal", color="blue"
+    )
+
+    axes[i].plot(
+        fault_freq, fault_amp,
+        label="Fault", color="orange"
+    )
+
+    axes[i].set_title(f"{phase} Phase FFT")
+    axes[i].set_ylabel("Amplitude (recorded scale)")
+    axes[i].set_xlim(0, 300)
+    axes[i].legend()
+    axes[i].grid(True)
+
+    # Dominant frequency excluding DC
+    normal_idx = np.argmax(normal_amp[1:]) + 1
+    fault_idx = np.argmax(fault_amp[1:]) + 1
+
+    print(f"\n{phase} phase")
+    print("Normal dominant frequency:",
+          normal_freq[normal_idx], "Hz")
+    print("Fault dominant frequency:",
+          fault_freq[fault_idx], "Hz")
+
+axes[-1].set_xlabel("Frequency (Hz)")
+
+plt.tight_layout()
+
+# 19. PSD comparison
+
+fig, axes = plt.subplots(
+    3, 1,
+    figsize=(12, 10),
+    sharex=True,
+    sharey=True
+)
+
+for i, phase in enumerate(["R", "S", "T"]):
+
+    normal_freq, normal_psd = calculate_psd(
+        waveform[phase].to_numpy(), fs
+    )
+
+    fault_freq, fault_psd = calculate_psd(
+        fault_waveform[phase].to_numpy(), fs
+    )
+
+    axes[i].semilogy(
+        normal_freq,
+        np.maximum(normal_psd, 1e-16),
+        label="Normal",
+        color="blue"
+    )
+
+    axes[i].semilogy(
+        fault_freq,
+        np.maximum(fault_psd, 1e-16),
+        label="Fault",
+        color="orange"
+    )
+
+    axes[i].set_title(f"{phase} Phase PSD")
+    axes[i].set_ylabel("PSD (recorded scale²/Hz)")
+    axes[i].set_xlim(0, 1000)
+    axes[i].legend()
+    axes[i].grid(True)
+
+axes[-1].set_xlabel("Frequency (Hz)")
+
+plt.tight_layout()
+
+# 20. Frequency feature extraction
+
+normal_freq_features = extract_frequency_features(waveform)
+fault_freq_features = extract_frequency_features(fault_waveform)
+
+comparison = pd.DataFrame(
+    [normal_freq_features, fault_freq_features],
+    index=["Normal", "Fault"]
+).T
+
+print("\n===== Frequency Feature Comparison =====")
+print(comparison)
+print("Number of features:", len(normal_freq_features))
 
 plt.show()
