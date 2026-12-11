@@ -31,31 +31,29 @@ FEATURE_COLUMNS = [
 ]
 
 
-def extract_all_features(path):
+# 2. Extract features from a loaded waveform
+def extract_features_from_waveform(waveform):
 
-    # 2. Load waveform once
-    waveform = load_waveform(path)
-
-    # 3. Extract time-domain features
+    # Extract time-domain features
     time_features = extract_time_features(waveform)
 
-    # 4. Extract frequency-domain features
+    # Extract frequency-domain features
     frequency_features = extract_frequency_features(
         waveform,
         fs=2000
     )
 
-    # 5. Merge features
+    # Merge features
     features = {
         **time_features,
         **frequency_features
     }
 
-    # 6. Validate feature names and count
+    # Validate feature names and count
     if set(features) != set(FEATURE_COLUMNS):
         raise ValueError("Invalid feature columns")
 
-    # 7. Validate numeric values
+    # Validate numeric values
     values = np.array(
         [features[name] for name in FEATURE_COLUMNS],
         dtype=np.float64
@@ -64,8 +62,16 @@ def extract_all_features(path):
     if not np.isfinite(values).all():
         raise ValueError("Non-finite feature values")
 
-    # 8. Return features in fixed order
+    # Return features in fixed order
     return {
         name: float(features[name])
         for name in FEATURE_COLUMNS
     }
+
+
+# 3. Preserve existing file-based interface
+def extract_all_features(path):
+
+    waveform = load_waveform(path)
+
+    return extract_features_from_waveform(waveform)
