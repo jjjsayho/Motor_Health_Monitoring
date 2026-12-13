@@ -454,14 +454,17 @@ class MotorHealthApp:
         self.clear_results()
         self.status.set("Ready for diagnosis")
 
-    # 9. Clear previous graphs
+        # 9. Clear previous graphs
     def clear_graph(self):
 
-        for widget in self.graph_area.winfo_children():
-            widget.destroy()
-
+        # Clear the figure before destroying the toolbar.
+        # This prevents Matplotlib from accessing deleted Tkinter widgets.
         if self.figure is not None:
             self.figure.clear()
+
+        # Remove the previous canvas, toolbar and placeholder.
+        for widget in self.graph_area.winfo_children():
+            widget.destroy()
 
         self.figure = None
         self.canvas = None
