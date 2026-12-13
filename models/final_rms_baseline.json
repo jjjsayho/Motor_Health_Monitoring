@@ -1,0 +1,44 @@
+{
+    "model": "RMS threshold baseline",
+    "feature": "mean_rms",
+    "threshold": 2.4944096365475175,
+    "direction": "low",
+    "fit_dataset": "main_train",
+    "training_samples": 253492,
+    "training_time_s": 0.11700829999972484,
+    "inference_time_s": 0.0008018000007723458,
+    "training_metrics": {
+        "n_samples": 253492,
+        "normal_support": 190772,
+        "fault_support": 62720,
+        "accuracy": 0.7111703722405441,
+        "balanced_accuracy": 0.6865792441637244,
+        "precision": 0.44202001900258525,
+        "fault_recall": 0.6378985969387755,
+        "specificity": 0.7352598913886734,
+        "false_positive_rate": 0.26474010861132663,
+        "macro_f1": 0.6576118942132938,
+        "tn": 140267,
+        "fp": 50505,
+        "fn": 22711,
+        "tp": 40009,
+        "confusion_matrix": [
+            [
+                140267,
+                50505
+            ],
+            [
+                22711,
+                40009
+            ]
+        ]
+    },
+    "environment": {
+        "python": "3.14.5",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "scikit_learn": "1.10.0",
+        "joblib": "1.6.0"
+    }
+}
