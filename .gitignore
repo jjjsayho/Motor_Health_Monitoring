@@ -55,3 +55,22 @@ config.local.toml
 *.pyo
 .ruff_cache/
 .mypy_cache/
+
+# Legacy data analysis scripts
+/motor_data_analysis.py
+/scripts/analyze_correlation.py
+/scripts/analyze_statistics.py
+/scripts/create_date_reference.py
+/scripts/create_folds.py
+/scripts/extract_features.py
+/scripts/extract_frequency_features.py
+/scripts/inspect_sample.py
+/scripts/merge_features.py
+/scripts/plot_psd_comparison.py
+/scripts/plot_time_features.py
+
+# Synthetic demonstration data
+!/data/demo/synthetic_normal_01.csv
+!/data/demo/synthetic_normal_02.csv
+!/data/demo/synthetic_fault_01.csv
+!/data/demo/synthetic_fault_02.csv
